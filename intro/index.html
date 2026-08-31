@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hej, I'm Patrick</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --ink:#1d1d1f; --muted:#6b6b70;
+    --red:#d63c2f; --yellow:#f2b400; --blue:#1f6fd6; --green:#26a05c;
+    --card:#ffffff; --shadow:0 10px 30px rgba(0,0,0,.10);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;
+  }
+  #stage{position:fixed; inset:0; display:flex; align-items:center; justify-content:center;}
+  .deck{position:relative; width:960px; height:600px; transform-origin:center center;}
+  .slide{
+    position:absolute; inset:0; background:var(--card); border-radius:22px;
+    box-shadow:var(--shadow); padding:64px 72px; display:none; flex-direction:column;
+    overflow:hidden;
+  }
+  .slide.active{display:flex}
+  .studs{position:absolute; top:0; left:0; right:0; height:14px; display:flex; gap:0;}
+  .studs span{flex:1; height:14px}
+  .s-red{background:var(--red)} .s-yellow{background:var(--yellow)}
+  .s-blue{background:var(--blue)} .s-green{background:var(--green)}
+
+  h1{font-size:52px; line-height:1.1; letter-spacing:-.5px}
+  h2{font-size:36px; margin-bottom:26px; letter-spacing:-.3px}
+  h2 .tag{display:inline-block; width:16px; height:16px; border-radius:4px; margin-right:12px}
+  p.lead{font-size:24px; color:var(--muted); margin-top:14px; line-height:1.45}
+  .big{font-size:26px; line-height:1.55}
+  ul{list-style:none}
+  li{font-size:22px; line-height:1.5; margin-bottom:16px; padding-left:34px; position:relative}
+  li::before{
+    content:""; position:absolute; left:0; top:9px; width:18px; height:12px; border-radius:3px;
+    background:var(--blue);
+  }
+  li:nth-child(4n+1)::before{background:var(--red)}
+  li:nth-child(4n+2)::before{background:var(--yellow)}
+  li:nth-child(4n+3)::before{background:var(--green)}
+  li:nth-child(4n+4)::before{background:var(--blue)}
+  .sub{color:var(--muted); font-size:18px}
+  .lgo{width:26px; height:26px; border-radius:6px; vertical-align:-6px; margin-left:4px}
+  .mtile{width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; box-shadow:var(--shadow); display:block}
+  .mcap{margin-top:4px; text-align:center; font-size:14px; display:block}
+  .dense li{font-size:17.5px; line-height:1.36; margin-bottom:11px; padding-left:28px}
+  .dense li::before{top:6px; width:15px; height:10px}
+  .dense .sub{font-size:14.5px; line-height:1.35}
+  .dense h2{margin-bottom:14px; font-size:32px}
+  .dense{padding:52px 60px}
+  a.lnk{color:var(--blue); text-decoration:none; border-bottom:1.5px solid rgba(31,111,214,.35)}
+  a.lnk:hover{border-bottom-color:var(--blue)}
+  .badge.lnk{border-color:rgba(31,111,214,.4)}
+  .cols{display:flex; gap:48px; flex:1; min-height:0}
+  .col{flex:1}
+  .placeholder{outline:2px dashed #c9c4b8; outline-offset:3px; border-radius:6px; padding:1px 6px; background:#fbf9f4}
+
+  /* title slide */
+  .title-slide{justify-content:center}
+  .title-slide .name{color:var(--red)}
+  .badges{display:flex; gap:14px; margin-top:44px; flex-wrap:wrap}
+  .badge{
+    font-size:18px; padding:9px 18px; border-radius:999px; background:var(--bg);
+    border:1.5px solid #e2ddd2; color:var(--ink)
+  }
+
+  /* commute map */
+  .map{margin-top:8px}
+  .route{display:flex; align-items:center; gap:0; margin:34px 0 10px}
+  .city{text-align:center; min-width:150px}
+  .city .dot{width:22px; height:22px; border-radius:50%; margin:0 auto 10px}
+  .city b{font-size:22px; display:block}
+  .city span{font-size:16px; color:var(--muted)}
+  .leg{flex:1; height:5px; border-radius:3px; background:repeating-linear-gradient(90deg,#c9c4b8 0 14px,transparent 14px 24px); position:relative}
+  .leg em{position:absolute; top:-30px; left:50%; transform:translateX(-50%); font-style:normal; font-size:15px; color:var(--muted); white-space:nowrap}
+
+  /* footer / nav */
+  .foot{position:fixed; left:0; right:0; bottom:18px; display:flex; justify-content:center; gap:10px; z-index:5}
+  .foot button{
+    width:12px; height:12px; border-radius:50%; border:none; cursor:pointer; background:#d6d1c6; padding:0
+  }
+  .foot button.on{background:var(--red); transform:scale(1.25)}
+  .hint{position:fixed; right:22px; bottom:14px; font-size:13px; color:#a9a49a; z-index:5}
+  .num{position:absolute; right:26px; bottom:18px; font-size:14px; color:#c0bbb0}
+
+  @media print{
+    body{overflow:visible; background:#fff}
+    #stage{position:static}
+    .deck{width:auto; height:auto; transform:none !important}
+    .slide{position:static; display:flex !important; height:600px; width:960px; margin:0 auto 24px; page-break-after:always; box-shadow:none; border:1px solid #ddd}
+    .foot,.hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="deck" id="deck">
+
+  <!-- 1 · Hello -->
+  <section class="slide title-slide active">
+    <div class="studs"><span class="s-red"></span><span class="s-yellow"></span><span class="s-blue"></span><span class="s-green"></span><span class="s-red"></span><span class="s-yellow"></span><span class="s-blue"></span><span class="s-green"></span></div>
+    <div style="display:flex; align-items:center; gap:56px">
+      <div style="flex:1">
+        <h1>Hej! I'm <span class="name">Patrick&nbsp;Klie</span></h1>
+        <p class="lead">Lead Engineer &middot; starting today &middot; happy to be here</p>
+        <div class="badges">
+          <div class="badge">🏠 Hildesheim, Germany</div>
+          <div class="badge">🚗 Weekly commuter to Vejle</div>
+          <div class="badge">💻 Geometry &middot; computer vision &middot; applied AI</div>
+          <a class="badge lnk" href="https://www.linkedin.com/in/patrickklie/" target="_blank" rel="noopener">in/patrickklie</a>
+        </div>
+      </div>
+      <img src="profile.jpg" alt="Patrick Klie" style="width:230px; height:230px; border-radius:50%; object-fit:cover; box-shadow:0 8px 24px rgba(0,0,0,.18); flex-shrink:0">
+    </div>
+    <div class="num">1 / 5</div>
+  </section>
+
+  <!-- 2 · Where I come from -->
+  <section class="slide dense">
+    <div class="studs"><span class="s-yellow"></span><span class="s-blue"></span><span class="s-green"></span><span class="s-red"></span><span class="s-yellow"></span><span class="s-blue"></span><span class="s-green"></span><span class="s-red"></span></div>
+    <h2><span class="tag" style="background:var(--blue)"></span>Where I come from</h2>
+    <div class="cols">
+      <div class="col" style="flex:1.7">
+        <ul>
+          <li><b>TomTom</b> <img src="logo_tomtom.jpg" alt="" class="lgo">&nbsp; Staff Engineer, Applied Science<br>
+              <span class="sub">2025 – 2026 &middot; large-scale geospatial alignment &amp; HD-map technology for automated driving</span></li>
+          <li><b>Bosch</b> <img src="logo_bosch.jpg" alt="" class="lgo">&nbsp; 12+ years: embedded 3D &rarr; computer vision &rarr; ML<br>
+              <span class="sub">2012 – 2025 &middot; surround view, interior monitoring; finally <b>tech lead &amp; internal startup founder</b>: neural automated 3D labeling with 4D NeRFs &amp; Gaussian splatting, internally funded seed &rarr; Series B</span></li>
+          <li><b>Before that:</b> 3D dental &amp; facial surgery previews; research associate at Leibniz Universität Hannover<br>
+              <span class="sub">where it started: mathematics, computer science and image processing, with a bit of physics</span></li>
+          <li><b>Kept learning:</b> Bosch Data Science Expert Program, hands on with NeRFs, Gaussian splatting and (vision) transformers<br>
+              <span class="sub">~20 patents filed, research publications, Stanford Engineering Leadership cert</span></li>
+        </ul>
+      </div>
+      <div class="col" style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:center">
+        <figure>
+          <img src="media_tomtom.jpg" alt="Map data" class="mtile">
+          <figcaption class="sub mcap">Maps &amp; geospatial data</figcaption>
+        </figure>
+        <figure>
+          <img src="media_surround.jpg" alt="3D surround view" class="mtile">
+          <figcaption class="sub mcap">3D surround view</figcaption>
+        </figure>
+        <figure>
+          <img src="media_interior.jpg" alt="Interior monitoring with body pose and signals" class="mtile">
+          <figcaption class="sub mcap">Interior monitoring</figcaption>
+        </figure>
+        <figure>
+          <img src="media_nal_boxes.jpg" alt="Automated 3D labeling" class="mtile">
+          <figcaption class="sub mcap">Neural automated 3D labeling</figcaption>
+        </figure>
+        <figure>
+          <img src="media_dental.jpg" alt="3D dental and facial planning" class="mtile">
+          <figcaption class="sub mcap">3D dental &amp; facial previews</figcaption>
+        </figure>
+        <figure>
+          <img src="media_cutout.jpg" alt="Cutout papercraft software" class="mtile">
+          <figcaption class="sub mcap">Cutout: 3D model &rarr; paper model</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="num">2 / 5</div>
+  </section>
+
+  <!-- 3 · How I work -->
+  <section class="slide">
+    <div class="studs"><span class="s-green"></span><span class="s-red"></span><span class="s-yellow"></span><span class="s-blue"></span><span class="s-green"></span><span class="s-red"></span><span class="s-yellow"></span><span class="s-blue"></span></div>
+    <h2><span class="tag" style="background:var(--green)"></span>How I like to work</h2>
+    <ul>
+      <li><b>Understand first, build second.</b> I like getting to the real mechanism before proposing solutions</li>
+      <li><b>Write things down.</b> Decisions, findings and gotchas end up documented, so the next person doesn't re-dig</li>
+      <li><b>Direct and friendly.</b> Tell me straight, I'll do the same; questions are always welcome</li>
+      <li><b>Startup mindset inside big organisations.</b> I've pitched, funded and led an internal venture; I like ownership from idea to product</li>
+    </ul>
+    <div class="num">3 / 5</div>
+  </section>
+
+  <!-- 4 · The commute -->
+  <section class="slide">
+    <div class="studs"><span class="s-blue"></span><span class="s-green"></span><span class="s-red"></span><span class="s-yellow"></span><span class="s-blue"></span><span class="s-green"></span><span class="s-red"></span><span class="s-yellow"></span></div>
+    <h2><span class="tag" style="background:var(--yellow)"></span>My week, geographically</h2>
+    <div class="map">
+      <div class="route">
+        <div class="city"><div class="dot" style="background:var(--red)"></div><b>Hildesheim</b><span>home &middot; family</span></div>
+        <div class="leg"><em>~450 km &middot; every week</em></div>
+        <div class="city"><div class="dot" style="background:var(--yellow)"></div><b>Vejle</b><span>my flat Mon–Thu</span></div>
+        <div class="leg" style="flex:.45"><em>20 min</em></div>
+        <div class="city"><div class="dot" style="background:var(--green)"></div><b>Billund</b><span>you are here</span></div>
+      </div>
+      <p class="big" style="margin-top:34px">
+        Mostly on site Monday to Thursday, remote from Germany part of the time.
+        So grab me in person early in the week, and I'm always on chat.
+      </p>
+      <p class="sub" style="margin-top:18px">Fun fact: getting this setup approved took two countries,
+      five authorities and one EU complaint procedure. Ask me about it, I have stories.</p>
+    </div>
+    <div class="num">4 / 5</div>
+  </section>
+
+  <!-- 5 · Ask me about -->
+  <section class="slide">
+    <div class="studs"><span class="s-red"></span><span class="s-blue"></span><span class="s-yellow"></span><span class="s-green"></span><span class="s-red"></span><span class="s-blue"></span><span class="s-yellow"></span><span class="s-green"></span></div>
+    <h2><span class="tag" style="background:var(--red)"></span>Ask me about…</h2>
+    <div class="cols">
+      <div class="col">
+        <ul>
+          <li><b>Papercraft software.</b> I co-founded Dunreeb: tools that turn
+              3D models into buildable paper models. Building things from flat
+              pieces… sound familiar? 🧱</li>
+          <li><b>Self-driving cars.</b> Udacity Self-Driving Car Engineer
+              nanodegree, plus computer vision side projects</li>
+        </ul>
+      </div>
+      <div class="col">
+        <ul>
+          <li><b>iOS &amp; Mac apps</b> under my own label since 2012, with
+              users worldwide</li>
+          <li>Surviving German <i>and</i> Danish bureaucracy in the same month</li>
+          <li>Good coffee. Non-negotiable. Where's the best machine on campus?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="big" style="margin-top:auto">Looking forward to building things with you. 🧱</p>
+    <p class="sub" style="margin-top:14px">
+      <a class="lnk" href="https://www.linkedin.com/in/patrickklie/" target="_blank" rel="noopener">linkedin.com/in/patrickklie</a>
+      &nbsp;&middot;&nbsp;
+      <a class="lnk" href="https://github.com/patman77" target="_blank" rel="noopener">github.com/patman77</a>
+    </p>
+    <div class="num">5 / 5</div>
+  </section>
+
+</div>
+</div>
+
+<div class="foot" id="dots"></div>
+<div class="hint">← → to flip &middot; click sides &middot; swipe</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=document.getElementById('dots');
+  let i=0;
+  slides.forEach((_,k)=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-label','Slide '+(k+1));
+    b.onclick=()=>go(k);
+    dots.appendChild(b);
+  });
+  function go(k){
+    i=Math.max(0,Math.min(slides.length-1,k));
+    slides.forEach((s,j)=>s.classList.toggle('active',j===i));
+    [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+  }
+  function fit(){
+    const d=document.getElementById('deck');
+    const s=Math.min(innerWidth/1000, innerHeight/660);
+    d.style.transform='scale('+s+')';
+  }
+  addEventListener('resize',fit); fit(); go(0);
+
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}
+    if(e.key==='Home')go(0);
+    if(e.key==='End')go(slides.length-1);
+  });
+  addEventListener('click',e=>{
+    if(e.target.closest('button,a'))return;
+    (e.clientX>innerWidth/2)?go(i+1):go(i-1);
+  });
+  let tx=null;
+  addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{
+    if(tx===null)return;
+    const dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>40) go(i+(dx<0?1:-1));
+    tx=null;
+  },{passive:true});
+</script>
+</body>
+</html>
