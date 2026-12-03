@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patrick Klie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident engineer's homepage that plays a strategy game with his own CV.
+   IDEA: a Civilization-style campaign map; each career stop is a city with yields, the years are turns.
+   PICTURE: a hex map of the real NW Europe (Natural Earth borders), red route, fog lifting as turns advance.
+   COLOUR and TYPE: deep sea teal ground, terrain greens, one LEGO-ish signal red for banners/route; Barlow Semi Condensed + Source Sans 3.
+   LAYOUT: map + city screen in the first screen, then thread, work, tech tree, papers, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f1,#0c2128);--bg2:light-dark(#ffffff,#123039);--ink:light-dark(#10232a,#e7efec);--mute:light-dark(#4c6168,#9db3b5);--line:light-dark(#cfdcd9,#24474f);--red:#d42a2f;--redink:light-dark(#b71c22,#ff6a6c);--sea:light-dark(#8fc0cc,#17475a);--sea2:light-dark(#a3ccd6,#1b5266);--fog:light-dark(rgba(238,243,241,.72),rgba(8,24,30,.7));--sci:#3d8fe0;--pro:#e0802f;--gold:#e5b62b;--cul:#a05cd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Semi Condensed",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}h3{font-size:22px}
+a{color:var(--redink)}p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font:700 20px "Barlow Semi Condensed";margin-inline-end:auto;display:flex;align-items:center;gap:8px}
+nav b i{width:22px;height:25px;background:var(--red);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}nav a:hover{color:var(--redink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(44px,6vw,72px)}.role{font:600 clamp(19px,2vw,24px) "Barlow Semi Condensed";color:var(--redink);margin-top:6px}
+.tag{font-size:19px;max-width:44ch;color:var(--mute);margin:0}
+.fig{position:relative;aspect-ratio:58/64;width:100%;border-radius:14px;overflow:hidden;background:var(--sea);box-shadow:0 18px 50px -24px rgba(0,0,0,.5)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.turn{display:flex;gap:12px;align-items:center;margin-top:12px}
+.turn input{flex:1;accent-color:var(--red);height:44px}
+button{font:600 16px "Barlow Semi Condensed";min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.yr{font:700 22px "Barlow Semi Condensed";min-width:5.5ch;text-align:right;white-space:nowrap}
+.city{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 20px 12px}
+.city .ban{display:inline-block;background:var(--red);color:#fff;font:700 15px "Barlow Semi Condensed";padding:3px 10px;border-radius:4px}
+.city h3{font-size:34px;margin:10px 0 2px}.city .sub{color:var(--mute);margin-bottom:12px}
+.yields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.yields div{border-radius:10px;padding:8px 6px;text-align:center;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.yields b{display:block;font:700 26px "Barlow Semi Condensed";color:var(--c)}.yields span{font-size:13px;color:var(--mute)}
+.ch{border-top:1px solid var(--line);padding:10px 0}.ch .when{font-size:14px;color:var(--mute);white-space:nowrap}.ch strong{display:block}.ch p{font-size:15.5px;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips button{min-height:36px;padding:0 10px;font-size:15px}.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.card h3{margin-bottom:8px}.card p{font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin:28px 0 8px}
+.stats b{display:block;font:700 clamp(36px,4vw,48px) "Barlow Semi Condensed";color:var(--redink)}.stats span{color:var(--mute);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding:0;list-style:none}
+.flow li{font-size:13.5px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--sea) 40%,transparent)}
+.flow li+li::before{content:"→ ";color:var(--mute)}
+.tree{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
+.era h3{font-size:18px;margin-bottom:10px;color:var(--mute)}.era h3 b{display:block;color:var(--ink);font-size:22px}
+.node{position:relative;border:1px solid var(--line);border-left:5px solid var(--c,var(--sci));border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:15px;background:var(--bg)}
+.xp{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;border-top:1px solid var(--line);padding:14px 0}
+.xp .when{color:var(--mute);white-space:nowrap}.xp ul{margin:6px 0 0;padding-inline-start:18px}.xp li{font-size:16px}
+.pubs li{margin-bottom:12px}.pubs{padding-inline-start:20px}.pubs em{color:var(--mute)}.pn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pn a{font-size:13.5px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);white-space:nowrap}.pn a span{color:var(--mute)}.pn a.gr{border-color:var(--red)}.pn a.gr span{color:var(--redink);font-weight:600}
+.first{font-size:12px;background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;margin-inline-start:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--bg2)}
+.mail{font:700 clamp(24px,3vw,34px) "Barlow Semi Condensed"}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.xp{grid-template-columns:minmax(0,1fr)}.city h3{font-size:28px}nav .in>a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+</style>
+</head>
+<body>
+<nav><div class="in"><b><i></i>Patrick Klie</b><a href="#map">Map</a><a href="#thread">Thread</a><a href="#work">Work</a><a href="#tree">Tech tree</a><a href="#xp">Experience</a><a href="#papers">Papers</a><a href="#contact">Contact</a><a href="intro/">Intro slides</a></div></nav>
+
+<header class="band" id="map"><div class="in hero">
+  <div class="top">
+    <div style="display:flex;gap:18px;align-items:center"><img src="intro/profile.jpg" alt="Patrick Klie" width="88" height="88" style="border-radius:50%;border:3px solid var(--red);flex:none"><div><h1>Patrick Klie</h1><div class="role">Lead Engineer, Graphics &amp; Color · the LEGO Group</div></div></div>
+    <p class="tag">I build systems that turn complex realities into decision-ready previews: from wavelets on surfaces to cars that see in 3D, planetary maps and now colour.</p>
+  </div>
+  <div>
+    <div class="fig"><canvas id="cv" aria-label="Hex map of north-western Europe with Patrick's career cities, a route in red and fog over unexplored land"></canvas></div>
+    <div class="turn"><button id="play" type="button">▶ Play career</button><input id="yr" type="range" min="1994" max="2026" value="2026" aria-label="Turn (year)"><span class="yr" id="yrl">2026</span></div>
+    <p class="note">Coastlines and borders from Natural Earth; terrain is stylised. Click a city or use the buttons. Yields are counted from the CV: papers and patents, things shipped, money and prizes won, people taught.</p>
+  </div>
+  <aside class="city" id="city" aria-live="polite"></aside>
+</div></header>
+
+<section class="band alt" id="thread"><div class="in">
+  <h2>One thread: show what comes next, before it's irreversible</h2>
+  <p>I trained as a mathematician in Hannover, with computer science as the second half of the degree. Since then the job has always been to model space and time well enough that people can see an outcome before they commit to it. A patient sees their smile before a dental procedure. A driver sees the car from above while parking a trailer. An autonomous system gets a geometric world model it can rely on.</p>
+  <p>Along the way I co-founded and later exited a software company, shipped series surround-view systems for BMW at Bosch, won Bosch's internal innovation challenge with a 3D auto-labelling startup, aligned HD maps at TomTom, and now lead graphics and colour engineering at LEGO.</p>
+  <div class="stats" id="stats"></div>
+  <div class="grid3">
+    <div class="card"><h3>Geometry first</h3><p>Analysis, differential geometry and topology, then a diploma thesis graded 1.0 on wavelet transforms over irregular surface meshes. Visual fidelity only counts when the geometry underneath is robust.</p></div>
+    <div class="card"><h3>Ships into cars</h3><p>Embedded rendering on head units, camera harmonisation, cabin monitoring in C++11 under automotive process (ISO 26262, ASPICE, MISRA-C, AUTOSAR). Research becomes series software.</p></div>
+    <div class="card"><h3>Founder's instinct</h3><p>Dunreeb's automatic papercraft tools for macOS, Maya and Cinema 4D, an iOS app with about 10,000 users, and a corporate startup pitched to seed, Series A and Series B.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+  <h2>Selected work</h2>
+  <div class="grid3" id="works"></div>
+  <h3 style="margin:32px 0 12px">Side quests</h3>
+  <div class="grid3" id="side"></div>
+</div></section>
+
+<section class="band alt" id="tree"><div class="in">
+  <h2>Tech tree</h2>
+  <p class="note" style="margin-bottom:16px">Researched in roughly this order. Colours follow the yields: blue for science, orange for production, gold for business, purple for people.</p>
+  <div class="tree" id="treeg"></div>
+</div></section>
+
+<section class="band" id="xp"><div class="in">
+  <h2>Experience</h2>
+  <div id="xpl"></div>
+</div></section>
+
+<section class="band alt" id="papers"><div class="in two">
+  <div><h2>Publications</h2><ol class="pubs" id="publ"></ol></div>
+  <div><h2>Patents</h2><ol class="pubs" id="patl"></ol>
+  <p class="note">8 patent families; 4 of them granted, in Europe, the US, China and France (red outline). Statuses checked on Google Patents, December 2026. At Bosch I wrote about 20 patent drafts, with a success rate of about 40%.</p></div>
+</div></section>
+
+<section class="band" id="edu"><div class="in two">
+  <div><h2>Education &amp; honours</h2><ul class="pubs" id="edul"></ul></div>
+  <div><h2>Beyond work</h2><ul class="pubs">
+    <li>German (native), English (EF SET C2), Latin (Großes Latinum), Spanish (elementary).</li>
+    <li>Retro computing: Amiga games and 68k assembly. Currently porting the 1995 Amiga game WernerAGA to the web with Phaser 3.</li>
+    <li>Sportbootführerschein See (coastal motorboat licence).</li>
+    <li>Civilian service at Annastift Hannover, caring for severely disabled adults (1996–97).</li>
+  </ul></div>
+</div></section>
+
+<section class="band alt" id="contact"><div class="in">
+  <h2>Contact</h2>
+  <p>The best way to reach me is a message on <a href="https://www.linkedin.com/in/patrickklie/">LinkedIn</a>.</p>
+  <div class="contact" style="margin-top:14px">
+    <a href="https://www.linkedin.com/in/patrickklie/">LinkedIn</a><a href="intro/">Intro slides</a><a href="https://github.com/patman77">GitHub · patman77</a><a href="https://www.researchgate.net/profile/Patrick_Klie">ResearchGate</a><a href="https://www.tnt.uni-hannover.de/staff/klie/">TNT Hannover</a><a href="http://www.dunreeb.com">Dunreeb</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">Based in the Hannover–Braunschweig–Göttingen–Wolfsburg region and Denmark. The map format follows Andrej Karpathy's usaciv and its European forks. <a href="#map">Back to top</a></div></footer>
+
+<script>
+{
+const M={"cols":67,"rows":90,"grid":["...........................KKKKKK..........WWWWWWWWWWWWW.W","........................KKKKKKKKKK........WWWWWWWWWWWWW.W.","........................KKKKKKKKKKK.......WWWWWWWWWWWWW...","........................KKKKKKKKKK........WWWWWWWWWWWWW.W.","........................KKKKKKKKK.........WWWWWWWW....W...","........................KKKKKKKK.......KK.WWWWWWW.........","........................KKKKKKKK.....K.KK..WWWWW..........","........................KKKKKKK.....KKKKK..WWWWW..........","........................KKKKKKK....KKKKKK..WWWWW..........","........................KKKKKK.KKK..KKKK...WWWWW..........","..........................KKKK.KKKK.KKKKK..WWW.W..........","..........................KKKK.KKK..KKKK..................","..........................KKKK..KKK...KK..........KK......","..........................KKKKK...K...K.K.................",".........................DDKKK.K..K.K.KK..................","..........................DDDDD....KKK....................","...........................DDDDD............D.............","...........................DDDD....D........D............P","..........................DDDDDDDD.......DDDDD..........PP","...........................DDDDDDDD.....DDDD..........PPPP","...........................DDDDDDDD...DDDDDDDD......PPPPPP","...........................DDDDDDDDD.DDDDDDDDDD..PPPPPPPPP",".............................DDDDDDDDDDDDDDDDDD.PPPPPPPPPP",".........................DDDDDDDDDDDDDDDDDDDDDDD.PPPPPPPPP","..................N.DDDD..DDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPP","..............N.....DDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPP","...............NNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPP",".............NNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPP",".............NNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPP","...........NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPP","...........NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPP","..........NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPP","..........NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPP","..........NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPP","..........NNNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPP",".........NNNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPP","........NNNNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPP",".......NNNNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPP",".......NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPP",".......NNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPP","......NNNNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPP","....BNNNBBBBNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPP","...BBBBBBBBBBBBNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPP",".FBBBBBBBBBBBBNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPP","FFBBBBBBBBBBBBBNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCDCPPPPPP","FFFBBBBBBBBBBBNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCPPPPP","FFFFFBBBBBBBBBBBBDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCPP","FFFFFFBBBBBBBBBBDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCPP","FFFFFFFBBBBBBBBBBDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCPP","FFFFFFFFBBBBBBBBDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCP","FFFFFFFFFBBBBBBLDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCC","FFFFFFFFFFFBBBLLDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCC","FFFFFFFFFFFFBBBLLLDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCC","FFFFFFFFFFFFFBBLLDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCC","FFFFFFFFFFFFFFFLFDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCC","FFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCC","FFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCC","FFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCC","FFFFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDCCCCCAACCCCC","FFFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDDCCCCAAAAACAC","FFFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDDACCCAAAAAAAA","FFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAA","FFFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAA","FFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAAA","FFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAA","FFFFFFFFFFFFFFFFFFFFFFDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAA","FFFFFFFFFFFFFFFFFFFFFFDDDSDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAA.","FFFFFFFFFFFFFFFFFFFFFFDDSSSSSDDDDDDDDDAAAADAAAAAAAAAAAAAA.","FFFFFFFFFFFFFFFFFFFFFSSSSSSSSSAADAADDAAAAAAAAAAAAAAAAAAAAA","FFFFFFFFFFFFFFFFFFFSSSSSSSSSSAAAAAAAAAAAAAAAAAAAAAAAAAAA..","FFFFFFFFFFFFFFFFFFFSSSSSSSSSSSAAAAAAAAAAAAAAAAAAAAAAAAAAA.","FFFFFFFFFFFFFFFFFFSSSSSSSSSSSSAAAAAAAAIAAAAAAAAAAAAAAAAA..","FFFFFFFFFFFFFFFFFFSSSSSSSSSSSSSSSIAAIIIIAAAAAAAAAAAAAAA...","FFFFFFFFFFFFFFFFFSSSSSSSSSSSSSSSSIIIIIIIAAAAAAAAAAAAA.....","FFFFFFFFFFFFFFFFSSSSSSSSSSSSSSSSIIIIIIIIIIIIIAAAAA........","FFFFFFFFFFFFFFFFSFSSSSSSISSSISSIIIIIIIIIIIIII............."],"terrain":["...........................gggggf..........ggggggffffggg.g","........................gggggggfff........gggggffffffgg.g.","........................fgggggggfff.......gggggffffffgg...","........................fgggggggff........ggggffffffggg.g.","........................ggggggggg.........gggggfff....g...","........................gggggggg.......gg.ggggfff.........","........................gggggggg.....f.gg..ggggf..........","........................ggggggg.....ffggg..gggff..........","........................ggggggg....gggggg..ggggf..........","........................gggggg.ggg..gggg...ggggg..........","..........................gggg.gggg.ggggg..ggg.g..........","..........................gggg.ggg..gggg..................","..........................gggg..ggg...gg..........gg......","..........................ggggg...g...g.g.................",".........................ggggg.g..g.g.gg..................","..........................ggggg....ggg....................","...........................ggggg............g.............","...........................gggg....f........g............g","..........................gggggfff.......ggggg..........gg","...........................ggggffff.....gggg..........gggg","...........................gggggfff...ggfggggg......fggggg","...........................gggffffff.ggffgggggg..ffffggggg",".............................ggffffgggggggggggg.gffffggggg",".........................ggggggfffgggggggggggggg.fffgggggg","..................f.gfff..ggggggfggggggggggggggggggggggggg","..............f.....ffffggggggggggggggggggggggfffggggggggg","...............ffgggggffgggggggggggggggggggggggfffgggggggg",".............gggggggggggggggggggggggggggggggggffffgggggggg",".............ggggggggggggggggggggggggggggggggggffggggggggg","...........ggggggfgggggggggggggggggggggggggggggggggggggggg","...........ggggggfffgggggggggggggggggggggggggggggggggggggg","..........gggggggffggggggggggfffgggggggggggggggggggggggggg","..........gggggggggggggggggggffffgggggggggggggggfffggggggg","..........ggggggggggggggggggfffffgggggggggggggggffgggggggg","..........gggggggggggfffgggggffffggggggggggggggggfgggggggg",".........gggggggggggffffgggggffggggggggggggggggggggggggggg","........gggggggggggggfffgggghhhffggggggggggggggggggggggggg",".......ggggggggggggggffggggghhffhhfggggggffggggggggggggggg",".......gggggggggggggggggggggghffhhhggggfffffgggggggggggggg",".......gggggggggggggggghhgggggfffhhggfffffffgggggggffggggg","......gggggggggggggggghhhhgggggggggggfffffffggggggggfggggg","....gggggggggggggggggghhfhgggggggggggffffggggggggggggggggg","...gggggggggggggggggggfhhhhgggggggggggfffggggggggggggggggg",".ggggggggggggggggggggghhhhggggggggggggffggggggggggghhggggg","gggggggggggggggggggggggfhhggggffghhhgggggffhggggggghhfgggg","gggggggggfgggggggggggffgggggghhghffhggggfhhhhggggghhhhgggg","gggggggggffgggggghhhffffgggggffhhffhhgggghfhhgggggfhhhhggg","ggggggggggggghfghhhhhfffggggfhfhhhhhhgggghffhggggghfhhgggg","ggggggggggggfhhhghhfhhffgggggfhhghhhhgggghhhhggggggfhggggg","gggggggggggfhhhhhhhhhhfgggggghhggghggggggfhffggggggggggggg","gggggggggggghhhfhhhhhhgfffgggggggggggggggffffggggggggggggg","gggggggggggghfhfghfhggffffggggggggghffggggffgggggggggggggg","ggggggggggggghhhgggggghfffggggggggghhhfggggggggggggggggggg","ggggggffgggggggggggggffhhfffgggggghhhhhggggggggggggggggggg","ggggggfffggggggggggggghhhfffhhhgggghhhhggggggggggggggggggg","gggggffffggggggggggggghhffffhfhgggggfggggghhhhgggggggggggg","gggggggfffgggggggggggggggfffhhhhgggggggggghhhhhggggggggggg","gggggggfffggggggggggggggggfghhhgggggggggghhhhhfggggggggggg","ggggggfgffggggggggggggggggggggggggggggggggfhhhhggggggggggg","gggggffgggggggggggggggggffggggggggggggggggfhhffggggggggggg","ggggggggggggggggffghhhghhhfgggggggggggggggghhffggggggggggg","gggggggggggggggffhhhhhffhhgggggggggggggggggggggggffggggggg","gggggggggggggggffffhhhfhhhhgggggggggggggggggggggffffgggggg","ggggggggggggggggffhfhhhhfhhfggggggggggggggggggggffffgggggg","gggggggggggggggggghhhhhffhhffgffggggggggggggggggffffgggggg","ggggggggggggggggggggghhhhhfffgffggffggggggggggggfffggggggg","gggggggggggggggggggggffhhggffgffgfffffggggggggggggggggggg.","gggggggggggggggggggggfgggggggggggfffffggggggffggfgggggggg.","gggggggggggggggggmmmmgggggggggmmmmmmmmmmmmmmmmmmmmmmmmmmmm","gggggggggggggggghmmmgggggggggmmmmmmmmmmmmmmmmmmmmmmmmmmm..","ggggggggggggggghhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm.","gggggggggggggghhhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm..","ggggggggggggggghhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm...","ggggggggggggggfhhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm.....","ggggggggggggggggmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm........","ggggggggggggggggmmmmmmmmmmmmmmmmmmmmmmmmmmmmm............."],"rivers":{"Rhine":[[26.067,77.91],[26.696,70.987],[29.524,64.692],[28.738,61.113],[26.107,58.563],[23.593,54.415],[22.807,50.869],[20.804,47.947],[16.68,47.065],[13.146,47.065]],"Elbe":[[52.421,55.421],[50.222,53.622],[45.745,47.8],[41.935,45.738],[42.406,39.247],[37.889,36.218],[35.494,35.075],[30.427,32.623]],"Weser":[[34.158,50.942],[33.137,49.192],[33.019,45.959],[31.291,44.554],[31.998,40.75],[30.82,38.643],[29.956,35.075]],"Leine":[[35.258,50.141],[34.944,47.065],[34.472,43.96],[33.569,41.874]],"Main":[[41.817,61.113],[36.318,60.76],[32.194,62.521],[30.034,60.407],[28.738,61.113]],"Neckar":[[30.034,72.902],[32.391,69.82],[32.469,67.058],[30.309,65.32],[29.524,64.692]],"Danube":[[29.641,75.28],[35.533,72.219],[41.031,69.82],[43.781,68.096],[49.083,71.056],[55.171,73.583],[59.098,73.583]],"Oder":[[52.421,50.36],[53.6,44.48],[52.814,37.736]]},"cities":{"Hannover":[34.472,43.96],"Darmstadt":[30.231,62.029],"Zuerich":[29.799,79.185],"Leonberg":[31.645,69.476],"Hildesheim":[35.336,45.59],"Abstatt":[32.744,67.612],"Amsterdam":[15.502,43.96],"Billund":[32.037,17.986]},"labels":{"Hamburg":[35.494,35.075],"Berlin":[48.887,42.844],"Munich":[41.738,73.991],"Copenhagen":[45.627,18.389],"Brussels":[13.342,55.062],"Cologne":[23.593,54.415],"Frankfurt":[30.348,60.336],"Stuttgart":[32.312,69.614],"Prague":[52.893,60.548],"Strasbourg":[26.696,70.987]},"c0":4,"r0":10};
+const CITY={
+Hannover:{off:[-1,-1.7],name:'Hannover',sub:'Lower Saxony · home base',ch:[
+ {w:'1994–1999',t:'Private tutor',d:'Maths, computer science and physics for grades 7–13.',k:{c:1}},
+ {w:'1996–1997',t:'Civilian service, Annastift',d:'Care for severely disabled adults.',k:{c:1}},
+ {w:'1999–2004',t:'Dipl.-Math., Leibniz Universität Hannover',d:'Student researcher at the Welfenlab (graphics, differential geometry, wavelets, medial axis). Thesis graded 1.0: the lifting scheme generalised to wavelets on irregular surface meshes. Kuhlemann prize 2000, faculty prize for best diploma thesis 2004.',k:{s:1,g:2,c:1}},
+ {w:'2005–2009',t:'Research associate, Institut für Informationsverarbeitung (TNT)',d:'Built a dynamic 3D reconstruction system for a multi-camera studio, scene flow, real-time chroma keying. Four papers, a US patent on mesh-sequence compression. Taught 3DTV and channel coding, local chair of 3DTV-CON 2009.',k:{s:5,p:2,c:3}},
+ {w:'2023–2025',t:'Bosch: tech lead & startup founder, 3D auto-labelling',d:'Next-gen 3D auto-labelling platform with 4D NeRFs from street-level sensor data. Pitched internal investors and secured Series B; negotiated Google for Startups cloud terms. Bosch Data Science Expert, senior phase.',k:{s:1,p:1,g:2}}]},
+Darmstadt:{off:[-1,-1.7],name:'Darmstadt',sub:'Hesse · scanning and founding',ch:[
+ {w:'2010–2012',t:'3D scanning engineer, Polygon Technology / ISRA VISION Polymetric',d:'Investor-funded dental and facial preview: patients see their smile after the planned procedure. Marker-based registration for texture-free parts, texturing engine sped up almost 4×, LiDAR import.',k:{p:4,g:1}},
+ {w:'2010–2024',t:'Dunreeb, technical co-founder (exited)',d:'First automatic papercraft generator for Mac OS X in the Mac App Store, and the "Cutout" plug-in for Maya and Cinema 4D.',k:{p:2,g:2}},
+ {w:'2012',t:'Patman Industries',d:'ImageTransfer, a universal iOS app used by about 10,000 people.',k:{p:1,g:1}}]},
+Zuerich:{off:[-1,1.7],name:'Zürich',sub:'Switzerland · freelance',ch:[
+ {w:'2011–2012',t:'macOS freelancer, Swissmeda',d:'Ported a Windows application for digital dental implantology to the Mac.',k:{p:1}}]},
+Leonberg:{off:[-1.2,2.3],name:'Leonberg',sub:'Baden-Württemberg · series development',ch:[
+ {w:'2012–2014',t:'Embedded graphics, BMW iCAM2 surround view (Bosch)',d:'Rendered 3D car models on an embedded GPU 2.4× faster, reduced distortion of the rendered surroundings, ran technology transfer from corporate research to series.',k:{s:1,p:1,c:1}}]},
+Hildesheim:{off:[1.4,1.8],name:'Hildesheim',sub:'Lower Saxony · Bosch Car Multimedia',ch:[
+ {w:'2014–2018',t:'Advance technology 3D engineer',d:'Slimmed a premium surround view down to a mass-market head unit, put surround view into the 3D navigation map, harmonised brightness and colour between cameras. About 20 patent drafts.',k:{s:8,p:2}},
+ {w:'2018–2019',t:'Udacity Self-Driving Car Engineer Nanodegree',d:'Graduated: 14 projects from lane finding and Kalman filters to path planning, functional safety and a real car on a test track.',k:{s:1}},
+ {w:'2018–2022',t:'3D CV & ML engineer, interior monitoring',d:'OpenSceneGraph cabin viewer with live gaze target zones, occupant classification, hand detection, Jenkins nightly builds for the CV team, about 10% better gaze-to-geometry accuracy.',k:{p:3,c:2}}]},
+Abstatt:{off:[1.8,-1.5],name:'Abstatt',sub:'Baden-Württemberg · Bosch research to venture',ch:[
+ {w:'2022–2023',t:'Deep-learning 3D scene reconstruction & NeRF rendering',d:'NeRFs and Gaussian splatting for automotive scenes. Won the Bosch M/NXT innovation challenge 2023 (seed and Series A), negotiated an NVIDIA research licence, co-supervised a master\'s thesis.',k:{s:2,g:1,c:1}}]},
+Amsterdam:{off:[0,-1.7],name:'Amsterdam',sub:'Netherlands · TomTom',ch:[
+ {w:'2025–2026',t:'Staff Engineer I, Applied Science',d:'Large-scale geospatial alignment and map technology for HD maps and automated driving. Stanford Engineering Leadership Program alongside.',k:{s:1,p:1,c:1}}]},
+Billund:{off:[0,-1.7],name:'Billund',sub:'Denmark · the LEGO Group',ch:[
+ {w:'2026–',t:'Lead Engineer, Graphics & Color',d:'A new city. Turn 1: yields still growing.',k:{}}]}};
+const STOPS=[['Hannover',1994],['Darmstadt',2010],['Zuerich',2011],['Darmstadt',2012],['Leonberg',2012],['Hildesheim',2014],['Abstatt',2022],['Hannover',2023],['Amsterdam',2025],['Billund',2026]];
+const Y=[['s','Science','--sci'],['p','Production','--pro'],['g','Gold','--gold'],['c','Culture','--cul']];
+const tot=id=>{const t={s:0,p:0,g:0,c:0};CITY[id].ch.forEach(c=>{for(const k in c.k)t[k]+=c.k[k]});return t};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const founded=id=>STOPS.find(s=>s[0]===id)[1];
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),R=8.5,HW=Math.sqrt(3)*R,VH=1.5*R;
+const COLS=M.grid[0].length,ROWS=M.grid.length,W0=COLS*HW+HW/2,H0=ROWS*VH+R/2;
+const ox=M.c0*HW,oy=M.r0*VH;
+let year=2026,sel='Billund',k=1;
+const P=(x,y)=>[(x*HW-ox)*k,(y*VH-oy)*k];
+const hc=(q,s)=>[(HW*(q+.5+(s&1?.5:0)))*k,(VH*s+R)*k];
+const corner=(c,i,r)=>{const a=Math.PI/180*(-90+60*i);return[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)]};
+const NB=[[[1,0],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1]],[[1,0],[1,1],[0,1],[-1,0],[0,-1],[1,-1]]];
+const ED=[[1,2],[2,3],[3,4],[4,5],[5,0],[0,1]];
+const TC={g:'#7ea65a',f:'#4b7a45',h:'#a59a5e',m:'#8b857a'};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL=d=>d?{sea:'#17475a',sea2:'#1d5569',fog:'rgba(8,26,32,.72)'}:{sea:'#8fc0cc',sea2:'#a4cdd7',fog:'rgba(238,243,241,.74)'};
+const cpos=id=>{const c=M.cities[id];return P(c[0],c[1])};
+function stopsTo(y){return STOPS.filter(s=>s[1]<=y)}
+function revealed(px,py,st){
+  for(const s of st){const [x,y]=cpos(s[0]);if(Math.hypot(px-x,py-y)<8.5*HW*k)return true}
+  for(let i=1;i<st.length;i++){const a=cpos(st[i-1][0]),b=cpos(st[i][0]);const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;let t=((px-a[0])*dx+(py-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));if(Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)<3.2*HW*k)return true}
+  return false}
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  k=Math.min(w/W0,h/H0);const r=R*k;
+  const dark=isDark(),pal=PAL(dark);ctx.fillStyle=pal.sea;ctx.fillRect(0,0,w,h);
+  const st=stopsTo(year);
+  ctx.fillStyle=pal.sea2;
+  for(let s=0;s<ROWS;s++)for(let q=0;q<COLS;q++){if(M.grid[s][q]!=='.')continue;const c=hc(q,s);if((q+s)%3)continue;ctx.beginPath();for(let i=0;i<6;i++){const p=corner(c,i,r*.35);i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.fill()}
+  for(let s=0;s<ROWS;s++)for(let q=0;q<COLS;q++){
+    const g=M.grid[s][q];if(g==='.')continue;const t=M.terrain[s][q],c=hc(q,s);
+    ctx.beginPath();for(let i=0;i<6;i++){const p=corner(c,i,r*.94);i?ctx.lineTo(...p):ctx.moveTo(...p)}
+    ctx.fillStyle=TC[t]||TC.g;ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=Math.max(.6,k*.9);
+    if(t==='m'){ctx.beginPath();ctx.moveTo(c[0]-r*.5,c[1]+r*.35);ctx.lineTo(c[0],c[1]-r*.45);ctx.lineTo(c[0]+r*.5,c[1]+r*.35);ctx.fillStyle='#6e695f';ctx.fill();ctx.beginPath();ctx.moveTo(c[0]-r*.16,c[1]-r*.17);ctx.lineTo(c[0],c[1]-r*.45);ctx.lineTo(c[0]+r*.16,c[1]-r*.17);ctx.fillStyle='#f4f1ea';ctx.fill()}
+    else if(t==='h'){ctx.beginPath();ctx.arc(c[0],c[1]+r*.35,r*.42,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}
+    else if(t==='f'){ctx.fillStyle='#2f5a32';for(const d of[[-.3,.1],[.3,.1],[0,-.25]]){ctx.beginPath();ctx.arc(c[0]+d[0]*r,c[1]+d[1]*r,r*.2,0,7);ctx.fill()}}
+  }
+  ctx.strokeStyle='#5ba7c6';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(1.2,1.6*k);
+  for(const pts of Object.values(M.rivers)){ctx.beginPath();pts.forEach((p,i)=>{const [x,y]=P(p[0],p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+  ctx.lineWidth=Math.max(1.4,2*k);ctx.setLineDash([3*k,2*k]);ctx.strokeStyle='rgba(30,20,40,.7)';
+  for(let s=0;s<ROWS;s++)for(let q=0;q<COLS;q++){const g=M.grid[s][q];if(g==='.')continue;const c=hc(q,s);
+    NB[s&1].forEach((d,i)=>{if(i>2)return;const n=M.grid[s+d[1]]?.[q+d[0]];if(!n||n==='.'||n===g)return;const a=corner(c,ED[i][0],r),b=corner(c,ED[i][1],r);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()})}
+  ctx.setLineDash([]);
+  ctx.fillStyle=pal.fog;
+  for(let s=0;s<ROWS;s++)for(let q=0;q<COLS;q++){const c=hc(q,s);if(revealed(c[0],c[1],st))continue;ctx.beginPath();for(let i=0;i<6;i++){const p=corner(c,i,r*1.02);i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.fill()}
+  ctx.font=`italic ${Math.max(10,9*k)}px "Source Sans 3",sans-serif`;ctx.textAlign='center';ctx.fillStyle=dark?'rgba(255,255,255,.75)':'rgba(10,30,30,.8)';
+  for(const [n,p] of Object.entries(M.labels)){const [x,y]=P(p[0],p[1]);ctx.beginPath();ctx.arc(x,y,1.8*k,0,7);ctx.fill();ctx.fillText(n,x,y-4*k)}
+  ctx.strokeStyle='#d42a2f';ctx.lineWidth=Math.max(2,3*k);ctx.setLineDash([6*k,4*k]);ctx.beginPath();
+  st.forEach((s,i)=>{const [x,y]=cpos(s[0]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.setLineDash([]);
+  const seen=[...new Set(st.map(s=>s[0]))];
+  for(const id of seen){const [x,y]=cpos(id),C=CITY[id],t=tot(id);
+    ctx.beginPath();for(let i=0;i<6;i++){const p=corner([x,y],i,r*1.15);i?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.fillStyle='#d42a2f';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+    const fs=Math.max(12,11*k),bx=x+C.off[0]*HW*k,by=y+C.off[1]*VH*k;ctx.font=`700 ${fs}px "Barlow Semi Condensed",sans-serif`;
+    const label=C.name,tw=ctx.measureText(label).width,pw=4*fs*.55,bw=tw+pw+16,bh=fs+10;
+    ctx.fillStyle=id===sel?'#fff':'#b71c22';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.roundRect(bx-bw/2,by-bh/2,bw,bh,4);ctx.fill();ctx.stroke();
+    ctx.fillStyle=id===sel?'#b71c22':'#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label,bx-bw/2+8,by+1);
+    Y.forEach((y2,i)=>{ctx.fillStyle=css(y2[2]);ctx.beginPath();ctx.arc(bx-bw/2+14+tw+i*fs*.55,by,fs*.2*(t[y2[0]]?1:.5),0,7);ctx.fill()});
+    ctx.textBaseline='alphabetic';ctx.textAlign='center'}
+  const cur=st.length?st[st.length-1][0]:null;
+  if(cur){const [x,y]=cpos(cur);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r*.5,0,7);ctx.fill();ctx.fillStyle='#d42a2f';ctx.font=`700 ${Math.max(10,8*k)}px "Barlow Semi Condensed"`;ctx.textBaseline='middle';ctx.fillText('P',x,y+1);ctx.textBaseline='alphabetic'}
+}
+function panel(){
+  const C=CITY[sel],t=tot(sel),open=founded(sel)<=year;
+  const ids=[...new Set(STOPS.map(s=>s[0]))];
+  document.getElementById('city').innerHTML=`<span class="ban">City · founded ${founded(sel)}</span><h3>${esc(C.name)}</h3><div class="sub">${esc(C.sub)}</div>
+  <div class="yields">${Y.map(y=>`<div style="--c:var(${y[2]})"><b>${t[y[0]]}</b><span>${y[1]}</span></div>`).join('')}</div>
+  ${C.ch.map(c=>`<div class="ch"><span class="when">${esc(c.w)}</span><strong>${esc(c.t)}</strong><p>${esc(c.d)}</p></div>`).join('')}
+  ${open?'':`<p class="note">Not reached yet in ${year}.</p>`}
+  <div class="chips">${ids.map(i=>`<button type="button" data-c="${i}" aria-pressed="${i===sel}">${esc(CITY[i].name)}</button>`).join('')}</div>`;
+}
+document.getElementById('city').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){sel=b.dataset.c;panel();draw()}});
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=1e9;
+  for(const s of stopsTo(year)){const [cx,cy]=cpos(s[0]);const d=Math.hypot(cx-x,cy-y);if(d<bd){bd=d;best=s[0]}}
+  if(best&&bd<4*HW*k){sel=best;panel();draw()}});
+const yr=document.getElementById('yr'),yrl=document.getElementById('yrl'),play=document.getElementById('play');
+function setYear(v){year=+v;yr.value=v;yrl.textContent=v;const st=stopsTo(year);if(st.length&&founded(sel)>year)sel=st[st.length-1][0];panel();draw()}
+yr.addEventListener('input',()=>setYear(yr.value));
+let timer=null;
+play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='▶ Play career';return}
+  let v=1994;setYear(v);sel='Hannover';play.textContent='❚❚ Pause';
+  timer=setInterval(()=>{v++;const st=STOPS.filter(s=>s[1]===v);if(st.length)sel=st[st.length-1][0];setYear(v);if(v>=2026){clearInterval(timer);timer=null;play.textContent='▶ Play career'}},matchMedia('(prefers-reduced-motion: reduce)').matches?60:420)});
+const ro=new ResizeObserver(draw);ro.observe(cv);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+document.fonts&&document.fonts.ready.then(draw);
+panel();
+
+document.getElementById('stats').innerHTML=[['14 yrs','running Dunreeb, then exited'],['6','granted patents: EP ×3, US, CN, FR'],['4','peer-reviewed papers, ICIP & 3DTV-CON'],['Winner','Bosch M/NXT innovation challenge 2023']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+const WORK=[
+ ['4D NeRF auto-labelling','Bosch · 2022–2025','A corporate startup that turns street-level drives into labelled 3D training data, from research prototype to funded venture.',['Sensor drives','4D NeRF / Gaussian splats','Moving-object point clouds','Auto-labels & tracks']],
+ ['Surround view in the map','Bosch / BMW · 2012–2018','Series surround view for BMW iCAM2, then a premium system slimmed down for mass-market head units and merged into 3D navigation.',['Vehicle cameras','Adaptive projection surface','Colour harmonisation','Embedded GPU render']],
+ ['The cabin in 3D','Bosch · 2018–2022','Interior monitoring: a live 3D viewer of the cabin that shows gaze rays hitting car geometry, plus occupant classification and hand detection.',['Cabin camera','Head & gaze signals','3D zones','Adult/child, actions']],
+ ['See your smile first','Polygon / ISRA · 2010–2012','A 3D dental and facial imaging system that animates the patient smiling with the planned result, before anything is drilled.',['3D face scan','Textured mesh','Planned deformation','Animated preview']],
+ ['Papercraft from any mesh','Dunreeb · 2010–2024','The first fully automatic papercraft generator for Mac OS X, sold in the Mac App Store, plus "Cutout" for Maya and Cinema 4D.',['3D model','Segmentation','Unfolding','Printable sheets']],
+ ['Meshes from cameras','Leibniz Uni Hannover · 2005–2009','Time-consistent dynamic 3D objects from a multi-camera studio: scene flow plus mesh parametrisations give fixed connectivity, which then compresses well.',['Multi-view video','Scene flow','Fixed-connectivity mesh','Predictive coding']]];
+document.getElementById('works').innerHTML=WORK.map(w=>`<div class="card"><h3>${w[0]}</h3><div class="note">${w[1]}</div><ol class="flow">${w[3].map(x=>`<li>${x}</li>`).join('')}</ol><p>${w[2]}</p></div>`).join('');
+const SIDE=[['Udacity Self-Driving Car Engineer','2018–2019 nanodegree, graduated. Lane finding, traffic-sign classification, behavioral cloning, vehicle detection and tracking, extended and unscented Kalman filters, particle-filter localisation, PID and MPC control, path planning, semantic segmentation, ISO 26262 functional safety for lane assist, and system integration on a real car with traffic-light detection.'],['FactSieve','A YouTube fact-checking service: transcript, claim segmentation, evidence retrieval and RAG on Next.js and FastAPI.'],['WernerAGA on the web','Porting a 1995 Amiga game written in 68k assembly, Boulder Dash-style, to Phaser 3.'],['ImageTransfer','A universal iOS app from 2012 that about 10,000 people used.']];
+document.getElementById('side').innerHTML=SIDE.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const TREE=[['Mathematics','1999–2009',[['Analysis & functional analysis','sci'],['Differential geometry, topology, Lie groups','sci'],['Wavelets & lifting on surfaces','sci'],['Multi-view geometry & scene flow','sci'],['3D mesh compression','sci'],['Chroma keying & matting','pro'],['Teaching 3DTV & channel coding','cul']]],
+ ['Products','2010–2014',[['3D scanning & texturing','pro'],['Facial animation, mesh deformation','pro'],['macOS & iOS, App Store','gold'],['Maya & Cinema 4D plug-ins','gold'],['Embedded GPU rendering','pro']]],
+ ['Automotive','2012–2022',[['Surround view & projection surfaces','sci'],['Camera colour harmonisation','pro'],['C++11, OpenSceneGraph','pro'],['Interior monitoring & gaze zones','pro'],['Jenkins CI/CD','pro'],['ISO 26262, ASPICE, MISRA-C, AUTOSAR','pro'],['Self-driving car stack (Udacity SDC, 2018–19)','sci'],['Onboarding & code practice','cul']]],
+ ['Neural & planetary','2022–2026',[['NeRFs & 4D reconstruction','sci'],['Gaussian splatting','sci'],['3D auto-labelling','pro'],['Geospatial alignment, HD maps','sci'],['AWS, GCP, Azure, Spark','pro'],['Pitching & funding','gold'],['Stanford engineering leadership','cul']]],
+ ['Colour','2026–',[['Graphics & colour at LEGO','pro'],['Inverse graphics & geometric ML (self-study)','sci']]]];
+document.getElementById('treeg').innerHTML=TREE.map(e=>`<div class="era"><h3><b>${e[0]}</b>${e[1]}</h3>${e[2].map(n=>`<div class="node" style="--c:var(--${n[1]==='sci'?'sci':n[1]==='pro'?'pro':n[1]==='gold'?'gold':'cul'})">${n[0]}</div>`).join('')}</div>`).join('');
+
+const XP=[['2026–','Lead Engineer, Graphics & Color','the LEGO Group, Denmark',[]],
+ ['2025–2026','Staff Engineer I, Applied Science','TomTom · Amsterdam, Hannover, Hildesheim',['Large-scale geospatial alignment and map technology for HD maps, mobility and automated driving.']],
+ ['2023–2025','Tech lead & startup founder, 3D auto-labelling','Bosch Engineering',['Led AI research, cloud engineering and business development for a 3D auto-labelling platform; pitched internal investors and secured Series B.','Integrated 4D NeRFs for dynamic scenes; explored dynamic Gaussian splatting.','Negotiated Google for Startups cloud partnership terms.']],
+ ['2022–2023','Deep-learning 3D reconstruction & NeRF rendering','Bosch Engineering · Abstatt',['Won the Bosch M/NXT innovation challenge 2023: seed and Series A.','NVIDIA research licence; consulting for tram interior monitoring, surround view and collision warning.']],
+ ['2018–2022','3D CV & ML engineer, interior monitoring','Robert Bosch · Hildesheim',['3D cabin viewer, occupant classification, hand detection, nightly CI; stood in for the team lead.']],
+ ['2014–2018','Advance technology 3D engineer','Robert Bosch · Hildesheim',['Surround view on mass-market head units and inside 3D navigation; about 20 patent drafts.']],
+ ['2012–2014','Embedded graphics, BMW iCAM2 surround view','Robert Bosch · Leonberg',['2.4× faster embedded rendering of 3D car models; research-to-series transfer.']],
+ ['2010–2024','Technical co-founder (exited)','Dunreeb',['Automatic papercraft for Mac OS X and the "Cutout" plug-in for Maya and Cinema 4D.']],
+ ['2010–2012','3D scanning engineer','Polygon Technology / ISRA VISION Polymetric · Darmstadt',['Dental and facial preview system; texturing almost 4× faster; LiDAR import.']],
+ ['2005–2009','Research associate','Leibniz Universität Hannover, TNT (Prof. Ostermann)',['Dynamic 3D reconstruction, scene flow, 3DTV teaching, 3DTV-CON 2009 local chair.']]];
+document.getElementById('xpl').innerHTML=XP.map(x=>`<div class="xp"><div class="when">${x[0]}</div><div><strong>${x[1]}</strong> · <span class="note">${x[2]}</span>${x[3].length?`<ul>${x[3].map(l=>`<li>${l}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+
+const PUB=[['A Framework for Scene-Flow Driven Creation of Time Consistent Dynamic 3D Objects Using Mesh Parametrizations','P. Klie, E. Okon, N. Stefanoski, J. Ostermann','3DTV-CON 2007, Kos',1],
+ ['Layered Predictive Coding of Time-Consistent Dynamic 3D Meshes Using a Non-Linear Predictor','N. Stefanoski, P. Klie, X. Liu, J. Ostermann','IEEE ICIP 2007, San Antonio',0],
+ ['Scalable Linear Predictive Coding of Time-Consistent 3D Mesh Sequences','N. Stefanoski, X. Liu, P. Klie, J. Ostermann','3DTV-CON 2007, Kos',0],
+ ['ViPiD: Virtual 3D Person Models for Intuitive Dialog Systems','P. Klie, T. Büschenfeld, J. Ostermann','IEEE workshop on content generation and coding for 3D television, Eindhoven 2006',1],
+ ['Laplacian Connectivity Propagation in Dynamic Meshes Using a Combined Image-Surface Multi-View Feature Descriptor','P. Klie et al.','',0]];
+document.getElementById('publ').innerHTML=PUB.map(p=>`<li><strong>${p[0]}</strong>${p[3]?'<span class="first">first author</span>':''}<br>${p[1]}${p[2]?`<br><em>${p[2]}</em>`:''}</li>`).join('');
+const PAT=[
+ ['Parking assistance for a towing vehicle and trailer','Bosch · with T. Focke, H. Loos',[['EP3817967B1','granted 2022'],['ES2927926T3','granted 2022 (ES part of the EP)'],['CN112449625B','granted 2023'],['US20210214007A1','abandoned'],['DE102018210877A1','withdrawn'],['WO2020007523A1','PCT, 2020']]],
+ ['Determining data in a vehicle','Bosch · with D. Fortmeier, H. Loos',[['FR3064102B1','granted 2021'],['DE102017204319A1','in examination'],['CN108622086A','rejected 2024']]],
+ ['Camera system and vehicle comprising such a camera system','Bosch · with T. Focke, D. Fortmeier',[['EP3301646B1','granted 2020'],['DE102016218799A1','withdrawn']]],
+ ['Evaluating the operating state of a vehicle camera','Bosch',[['DE102018210849A1','published 2020']]],
+ ['Forming a vehicle platoon and controlling a vehicle','Bosch · with H. Loos, D. Fortmeier',[['DE102017221105A1','withdrawn 2024']]],
+ ['Navigation information for guiding the driver of a vehicle','Bosch · with T. Focke, W. Niem, D. Fortmeier, H. Loos',[['DE102017204567A1','pending']]],
+ ['Adapting a 3D projection surface for projecting adjacent camera images','Bosch · with W. Niem, S. Abraham, H. Loos',[['DE102014206246A1','in examination'],['WO2015149970A1','PCT, 2015']]],
+ ['Scalable compression of time-consistent 3D mesh sequences','Leibniz Universität Hannover · with N. Stefanoski, J. Ostermann',[['US8502815B2','granted 2013'],['EP2147557B1','granted 2012, no longer in force'],['AT554601T','AT part of the EP'],['JP2010527523A','pending'],['WO2008129021A3','PCT, 2008']]]];
+document.getElementById('patl').innerHTML=PAT.map(p=>`<li><strong>${p[0]}</strong><br><em>${p[1]}</em><div class="pn">${p[2].map(n=>`<a href="https://patents.google.com/patent/${n[0]}"${/granted/.test(n[1])?' class="gr"':''}>${n[0]} <span>${n[1]}</span></a>`).join('')}</div></li>`).join('');
+const EDU=['Dipl.-Math., Leibniz Universität Hannover, 2004: mathematics with computer science (image processing). Thesis "Wavelet decomposition of scalar functions on surfaces", graded 1.0.','Christian-Kuhlemann-Stiftung prize for the best pre-diploma (2000); faculty prize for the best diploma thesis (2004).','Stanford Engineering Leadership Program, professional certificate (2025–26).','Bosch Certified Data Science Expert, parts I and II (2023–24).','Udacity Self-Driving Car Engineer Nanodegree (2018–2019, graduated): computer vision and deep learning, sensor fusion and localisation, path planning, functional safety, and code run on a real self-driving car.','Winner of the Bosch M/NXT Internal Mobility Innovation Challenge 2023, after rounds in the top 21, 16 and 12 of 210.','Self-study: MIT graduate-level computer vision, inverse graphics and geometric ML (2026); Udacity computer vision, sensor fusion and data engineering (2025).'];
+document.getElementById('edul').innerHTML=EDU.map(e=>`<li>${e}</li>`).join('');
+}
+</script>
+</body>
+</html>
