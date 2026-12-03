@@ -10,7 +10,7 @@
 /* VOICE: a confident engineer's homepage that plays a strategy game with his own CV.
    IDEA: a Civilization-style campaign map; each career stop is a city with yields, the years are turns.
    PICTURE: a hex map of the real NW Europe (Natural Earth borders), red route, fog lifting as turns advance.
-   COLOUR and TYPE: deep sea teal ground, terrain greens, one LEGO-ish signal red for banners/route; Barlow Semi Condensed + Source Sans 3.
+   COLOR and TYPE: deep sea teal ground, terrain greens, one LEGO-ish signal red for banners/route; Barlow Semi Condensed + Source Sans 3.
    LAYOUT: map + city screen in the first screen, then thread, work, tech tree, papers, contact. */
 :root{color-scheme:light dark;--bg:light-dark(#eef3f1,#0c2128);--bg2:light-dark(#ffffff,#123039);--ink:light-dark(#10232a,#e7efec);--mute:light-dark(#4c6168,#9db3b5);--line:light-dark(#cfdcd9,#24474f);--red:#d42a2f;--redink:light-dark(#b71c22,#ff6a6c);--sea:light-dark(#8fc0cc,#17475a);--sea2:light-dark(#a3ccd6,#1b5266);--fog:light-dark(rgba(238,243,241,.72),rgba(8,24,30,.7));--sci:#3d8fe0;--pro:#e0802f;--gold:#e5b62b;--cul:#a05cd6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -78,12 +78,12 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <header class="band" id="map"><div class="in hero">
   <div class="top">
     <div style="display:flex;gap:18px;align-items:center"><img src="intro/profile.jpg" alt="Patrick Klie" width="88" height="88" style="border-radius:50%;border:3px solid var(--red);flex:none"><div><h1>Patrick Klie</h1><div class="role">Lead Engineer, Graphics &amp; Color · the LEGO Group</div></div></div>
-    <p class="tag">I build systems that turn complex realities into decision-ready previews: from wavelets on surfaces to cars that see in 3D, planetary maps and now colour.</p>
+    <p class="tag">I build systems that turn complex realities into decision-ready previews: from wavelets on surfaces to cars that see in 3D, planetary maps and now color.</p>
   </div>
   <div>
     <div class="fig"><canvas id="cv" aria-label="Hex map of north-western Europe with Patrick's career cities, a route in red and fog over unexplored land"></canvas></div>
     <div class="turn"><button id="play" type="button">▶ Play career</button><input id="yr" type="range" min="1994" max="2026" value="2026" aria-label="Turn (year)"><span class="yr" id="yrl">2026</span></div>
-    <p class="note">Coastlines and borders from Natural Earth; terrain is stylised. Click a city or use the buttons. Yields are counted from the CV: papers and patents, things shipped, money and prizes won, people taught.</p>
+    <p class="note">Coastlines and borders from Natural Earth; terrain is stylized. Click a city or use the buttons. Yields are counted from the CV: papers and patents, things shipped, money and prizes won, people taught.</p>
   </div>
   <aside class="city" id="city" aria-live="polite"></aside>
 </div></header>
@@ -91,11 +91,11 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 <section class="band alt" id="thread"><div class="in">
   <h2>One thread: show what comes next, before it's irreversible</h2>
   <p>I trained as a mathematician in Hannover, with computer science as the second half of the degree. Since then the job has always been to model space and time well enough that people can see an outcome before they commit to it. A patient sees their smile before a dental procedure. A driver sees the car from above while parking a trailer. An autonomous system gets a geometric world model it can rely on.</p>
-  <p>Along the way I co-founded and later exited a software company, shipped series surround-view systems for BMW at Bosch, won Bosch's internal innovation challenge with a 3D auto-labelling startup, aligned HD maps at TomTom, and now lead graphics and colour engineering at LEGO.</p>
+  <p>Along the way I co-founded and later exited a software company, shipped series surround-view systems for BMW at Bosch, won Bosch's internal innovation challenge with a 3D auto-labeling startup, aligned HD maps at TomTom, and now lead graphics and color engineering at LEGO.</p>
   <div class="stats" id="stats"></div>
   <div class="grid3">
     <div class="card"><h3>Geometry first</h3><p>Analysis, differential geometry and topology, then a diploma thesis graded 1.0 on wavelet transforms over irregular surface meshes. Visual fidelity only counts when the geometry underneath is robust.</p></div>
-    <div class="card"><h3>Ships into cars</h3><p>Embedded rendering on head units, camera harmonisation, cabin monitoring in C++11 under automotive process (ISO 26262, ASPICE, MISRA-C, AUTOSAR). Research becomes series software.</p></div>
+    <div class="card"><h3>Ships into cars</h3><p>Embedded rendering on head units, camera harmonization, cabin monitoring in C++11 under automotive process (ISO 26262, ASPICE, MISRA-C, AUTOSAR). Research becomes series software.</p></div>
     <div class="card"><h3>Founder's instinct</h3><p>Dunreeb's automatic papercraft tools for macOS, Maya and Cinema 4D, an iOS app with about 10,000 users, and a corporate startup pitched to seed, Series A and Series B.</p></div>
   </div>
 </div></section>
@@ -109,7 +109,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 
 <section class="band alt" id="tree"><div class="in">
   <h2>Tech tree</h2>
-  <p class="note" style="margin-bottom:16px">Researched in roughly this order. Colours follow the yields: blue for science, orange for production, gold for business, purple for people.</p>
+  <p class="note" style="margin-bottom:16px">Researched in roughly this order. Colors follow the yields: blue for science, orange for production, gold for business, purple for people.</p>
   <div class="tree" id="treeg"></div>
 </div></section>
 
@@ -125,11 +125,11 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 </div></section>
 
 <section class="band" id="edu"><div class="in two">
-  <div><h2>Education &amp; honours</h2><ul class="pubs" id="edul"></ul></div>
+  <div><h2>Education &amp; honors</h2><ul class="pubs" id="edul"></ul></div>
   <div><h2>Beyond work</h2><ul class="pubs">
     <li>German (native), English (EF SET C2), Latin (Großes Latinum), Spanish (elementary).</li>
     <li>Retro computing: Amiga games and 68k assembly. Currently porting the 1995 Amiga game WernerAGA to the web with Phaser 3.</li>
-    <li>Sportbootführerschein See (coastal motorboat licence).</li>
+    <li>Sportbootführerschein See (coastal motorboat license).</li>
     <li>Civilian service at Annastift Hannover, caring for severely disabled adults (1996–97).</li>
   </ul></div>
 </div></section>
@@ -151,9 +151,9 @@ const CITY={
 Hannover:{off:[-1,-1.7],name:'Hannover',sub:'Lower Saxony · home base',ch:[
  {w:'1994–1999',t:'Private tutor',d:'Maths, computer science and physics for grades 7–13.',k:{c:1}},
  {w:'1996–1997',t:'Civilian service, Annastift',d:'Care for severely disabled adults.',k:{c:1}},
- {w:'1999–2004',t:'Dipl.-Math., Leibniz Universität Hannover',d:'Student researcher at the Welfenlab (graphics, differential geometry, wavelets, medial axis). Thesis graded 1.0: the lifting scheme generalised to wavelets on irregular surface meshes. Kuhlemann prize 2000, faculty prize for best diploma thesis 2004.',k:{s:1,g:2,c:1}},
+ {w:'1999–2004',t:'Dipl.-Math., Leibniz Universität Hannover',d:'Student researcher at the Welfenlab (graphics, differential geometry, wavelets, medial axis). Thesis graded 1.0: the lifting scheme generalized to wavelets on irregular surface meshes. Kuhlemann prize 2000, faculty prize for best diploma thesis 2004.',k:{s:1,g:2,c:1}},
  {w:'2005–2009',t:'Research associate, Institut für Informationsverarbeitung (TNT)',d:'Built a dynamic 3D reconstruction system for a multi-camera studio, scene flow, real-time chroma keying. Four papers, a US patent on mesh-sequence compression. Taught 3DTV and channel coding, local chair of 3DTV-CON 2009.',k:{s:5,p:2,c:3}},
- {w:'2023–2025',t:'Bosch: tech lead & startup founder, 3D auto-labelling',d:'Next-gen 3D auto-labelling platform with 4D NeRFs from street-level sensor data. Pitched internal investors and secured Series B; negotiated Google for Startups cloud terms. Bosch Data Science Expert, senior phase.',k:{s:1,p:1,g:2}}]},
+ {w:'2023–2025',t:'Bosch: tech lead & startup founder, 3D auto-labeling',d:'Next-gen 3D auto-labeling platform with 4D NeRFs from street-level sensor data. Pitched internal investors and secured Series B; negotiated Google for Startups cloud terms. Bosch Data Science Expert, senior phase.',k:{s:1,p:1,g:2}}]},
 Darmstadt:{off:[-1,-1.7],name:'Darmstadt',sub:'Hesse · scanning and founding',ch:[
  {w:'2010–2012',t:'3D scanning engineer, Polygon Technology / ISRA VISION Polymetric',d:'Investor-funded dental and facial preview: patients see their smile after the planned procedure. Marker-based registration for texture-free parts, texturing engine sped up almost 4×, LiDAR import.',k:{p:4,g:1}},
  {w:'2010–2024',t:'Dunreeb, technical co-founder (exited)',d:'First automatic papercraft generator for Mac OS X in the Mac App Store, and the "Cutout" plug-in for Maya and Cinema 4D.',k:{p:2,g:2}},
@@ -163,11 +163,11 @@ Zuerich:{off:[-1,1.7],name:'Zürich',sub:'Switzerland · freelance',ch:[
 Leonberg:{off:[-1.2,2.3],name:'Leonberg',sub:'Baden-Württemberg · series development',ch:[
  {w:'2012–2014',t:'Embedded graphics, BMW iCAM2 surround view (Bosch)',d:'Rendered 3D car models on an embedded GPU 2.4× faster, reduced distortion of the rendered surroundings, ran technology transfer from corporate research to series.',k:{s:1,p:1,c:1}}]},
 Hildesheim:{off:[1.4,1.8],name:'Hildesheim',sub:'Lower Saxony · Bosch Car Multimedia',ch:[
- {w:'2014–2018',t:'Advance technology 3D engineer',d:'Slimmed a premium surround view down to a mass-market head unit, put surround view into the 3D navigation map, harmonised brightness and colour between cameras. About 20 patent drafts.',k:{s:8,p:2}},
+ {w:'2014–2018',t:'Advance technology 3D engineer',d:'Slimmed a premium surround view down to a mass-market head unit, put surround view into the 3D navigation map, harmonized brightness and color between cameras. About 20 patent drafts.',k:{s:8,p:2}},
  {w:'2018–2019',t:'Udacity Self-Driving Car Engineer Nanodegree',d:'Graduated: 14 projects from lane finding and Kalman filters to path planning, functional safety and a real car on a test track.',k:{s:1}},
  {w:'2018–2022',t:'3D CV & ML engineer, interior monitoring',d:'OpenSceneGraph cabin viewer with live gaze target zones, occupant classification, hand detection, Jenkins nightly builds for the CV team, about 10% better gaze-to-geometry accuracy.',k:{p:3,c:2}}]},
 Abstatt:{off:[1.8,-1.5],name:'Abstatt',sub:'Baden-Württemberg · Bosch research to venture',ch:[
- {w:'2022–2023',t:'Deep-learning 3D scene reconstruction & NeRF rendering',d:'NeRFs and Gaussian splatting for automotive scenes. Won the Bosch M/NXT innovation challenge 2023 (seed and Series A), negotiated an NVIDIA research licence, co-supervised a master\'s thesis.',k:{s:2,g:1,c:1}}]},
+ {w:'2022–2023',t:'Deep-learning 3D scene reconstruction & NeRF rendering',d:'NeRFs and Gaussian splatting for automotive scenes. Won the Bosch M/NXT innovation challenge 2023 (seed and Series A), negotiated an NVIDIA research license, co-supervised a master\'s thesis.',k:{s:2,g:1,c:1}}]},
 Amsterdam:{off:[0,-1.7],name:'Amsterdam',sub:'Netherlands · TomTom',ch:[
  {w:'2025–2026',t:'Staff Engineer I, Applied Science',d:'Large-scale geospatial alignment and map technology for HD maps and automated driving. Stanford Engineering Leadership Program alongside.',k:{s:1,p:1,c:1}}]},
 Billund:{off:[0,-1.7],name:'Billund',sub:'Denmark · the LEGO Group',ch:[
@@ -268,27 +268,27 @@ panel();
 document.getElementById('stats').innerHTML=[['14 yrs','running Dunreeb, then exited'],['6','granted patents: EP ×3, US, CN, FR'],['4','peer-reviewed papers, ICIP & 3DTV-CON'],['Winner','Bosch M/NXT innovation challenge 2023']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
 const WORK=[
- ['4D NeRF auto-labelling','Bosch · 2022–2025','A corporate startup that turns street-level drives into labelled 3D training data, from research prototype to funded venture.',['Sensor drives','4D NeRF / Gaussian splats','Moving-object point clouds','Auto-labels & tracks']],
- ['Surround view in the map','Bosch / BMW · 2012–2018','Series surround view for BMW iCAM2, then a premium system slimmed down for mass-market head units and merged into 3D navigation.',['Vehicle cameras','Adaptive projection surface','Colour harmonisation','Embedded GPU render']],
+ ['4D NeRF auto-labeling','Bosch · 2022–2025','A corporate startup that turns street-level drives into labeled 3D training data, from research prototype to funded venture.',['Sensor drives','4D NeRF / Gaussian splats','Moving-object point clouds','Auto-labels & tracks']],
+ ['Surround view in the map','Bosch / BMW · 2012–2018','Series surround view for BMW iCAM2, then a premium system slimmed down for mass-market head units and merged into 3D navigation.',['Vehicle cameras','Adaptive projection surface','Color harmonization','Embedded GPU render']],
  ['The cabin in 3D','Bosch · 2018–2022','Interior monitoring: a live 3D viewer of the cabin that shows gaze rays hitting car geometry, plus occupant classification and hand detection.',['Cabin camera','Head & gaze signals','3D zones','Adult/child, actions']],
  ['See your smile first','Polygon / ISRA · 2010–2012','A 3D dental and facial imaging system that animates the patient smiling with the planned result, before anything is drilled.',['3D face scan','Textured mesh','Planned deformation','Animated preview']],
  ['Papercraft from any mesh','Dunreeb · 2010–2024','The first fully automatic papercraft generator for Mac OS X, sold in the Mac App Store, plus "Cutout" for Maya and Cinema 4D.',['3D model','Segmentation','Unfolding','Printable sheets']],
- ['Meshes from cameras','Leibniz Uni Hannover · 2005–2009','Time-consistent dynamic 3D objects from a multi-camera studio: scene flow plus mesh parametrisations give fixed connectivity, which then compresses well.',['Multi-view video','Scene flow','Fixed-connectivity mesh','Predictive coding']]];
+ ['Meshes from cameras','Leibniz Uni Hannover · 2005–2009','Time-consistent dynamic 3D objects from a multi-camera studio: scene flow plus mesh parametrizations give fixed connectivity, which then compresses well.',['Multi-view video','Scene flow','Fixed-connectivity mesh','Predictive coding']]];
 document.getElementById('works').innerHTML=WORK.map(w=>`<div class="card"><h3>${w[0]}</h3><div class="note">${w[1]}</div><ol class="flow">${w[3].map(x=>`<li>${x}</li>`).join('')}</ol><p>${w[2]}</p></div>`).join('');
-const SIDE=[['Udacity Self-Driving Car Engineer','2018–2019 nanodegree, graduated. Lane finding, traffic-sign classification, behavioral cloning, vehicle detection and tracking, extended and unscented Kalman filters, particle-filter localisation, PID and MPC control, path planning, semantic segmentation, ISO 26262 functional safety for lane assist, and system integration on a real car with traffic-light detection.'],['FactSieve','A YouTube fact-checking service: transcript, claim segmentation, evidence retrieval and RAG on Next.js and FastAPI.'],['WernerAGA on the web','Porting a 1995 Amiga game written in 68k assembly, Boulder Dash-style, to Phaser 3.'],['ImageTransfer','A universal iOS app from 2012 that about 10,000 people used.']];
+const SIDE=[['Udacity Self-Driving Car Engineer','2018–2019 nanodegree, graduated. Lane finding, traffic-sign classification, behavioral cloning, vehicle detection and tracking, extended and unscented Kalman filters, particle-filter localization, PID and MPC control, path planning, semantic segmentation, ISO 26262 functional safety for lane assist, and system integration on a real car with traffic-light detection.'],['FactSieve','A YouTube fact-checking service: transcript, claim segmentation, evidence retrieval and RAG on Next.js and FastAPI.'],['WernerAGA on the web','Porting a 1995 Amiga game written in 68k assembly, Boulder Dash-style, to Phaser 3.'],['ImageTransfer','A universal iOS app from 2012 that about 10,000 people used.']];
 document.getElementById('side').innerHTML=SIDE.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
-const TREE=[['Mathematics','1999–2009',[['Analysis & functional analysis','sci'],['Differential geometry, topology, Lie groups','sci'],['Wavelets & lifting on surfaces','sci'],['Multi-view geometry & scene flow','sci'],['3D mesh compression','sci'],['Chroma keying & matting','pro'],['Teaching 3DTV & channel coding','cul']]],
+const TREE=[['Mathematics & Computer Science','1999–2009',[['Analysis & functional analysis','sci'],['Differential geometry, topology, Lie groups','sci'],['Wavelets & lifting on surfaces','sci'],['Multi-view geometry & scene flow','sci'],['3D mesh compression','sci'],['Chroma keying & matting','pro'],['Teaching 3DTV & channel coding','cul']]],
  ['Products','2010–2014',[['3D scanning & texturing','pro'],['Facial animation, mesh deformation','pro'],['macOS & iOS, App Store','gold'],['Maya & Cinema 4D plug-ins','gold'],['Embedded GPU rendering','pro']]],
- ['Automotive','2012–2022',[['Surround view & projection surfaces','sci'],['Camera colour harmonisation','pro'],['C++11, OpenSceneGraph','pro'],['Interior monitoring & gaze zones','pro'],['Jenkins CI/CD','pro'],['ISO 26262, ASPICE, MISRA-C, AUTOSAR','pro'],['Self-driving car stack (Udacity SDC, 2018–19)','sci'],['Onboarding & code practice','cul']]],
- ['Neural & planetary','2022–2026',[['NeRFs & 4D reconstruction','sci'],['Gaussian splatting','sci'],['3D auto-labelling','pro'],['Geospatial alignment, HD maps','sci'],['AWS, GCP, Azure, Spark','pro'],['Pitching & funding','gold'],['Stanford engineering leadership','cul']]],
- ['Colour','2026–',[['Graphics & colour at LEGO','pro'],['Inverse graphics & geometric ML (self-study)','sci']]]];
+ ['Automotive','2012–2022',[['Surround view & projection surfaces','sci'],['Camera color harmonization','pro'],['C++11, OpenSceneGraph','pro'],['Interior monitoring & gaze zones','pro'],['Jenkins CI/CD','pro'],['ISO 26262, ASPICE, MISRA-C, AUTOSAR','pro'],['Self-driving car stack (Udacity SDC, 2018–19)','sci'],['Onboarding & code practice','cul']]],
+ ['Neural & planetary','2022–2026',[['NeRFs & 4D reconstruction','sci'],['Gaussian splatting','sci'],['3D auto-labeling','pro'],['Geospatial alignment, HD maps','sci'],['AWS, GCP, Azure, Spark','pro'],['Pitching & funding','gold'],['Stanford engineering leadership','cul']]],
+ ['Color','2026–',[['Graphics & color at LEGO','pro'],['Inverse graphics & geometric ML (self-study)','sci']]]];
 document.getElementById('treeg').innerHTML=TREE.map(e=>`<div class="era"><h3><b>${e[0]}</b>${e[1]}</h3>${e[2].map(n=>`<div class="node" style="--c:var(--${n[1]==='sci'?'sci':n[1]==='pro'?'pro':n[1]==='gold'?'gold':'cul'})">${n[0]}</div>`).join('')}</div>`).join('');
 
 const XP=[['2026–','Lead Engineer, Graphics & Color','the LEGO Group, Denmark',[]],
  ['2025–2026','Staff Engineer I, Applied Science','TomTom · Amsterdam, Hannover, Hildesheim',['Large-scale geospatial alignment and map technology for HD maps, mobility and automated driving.']],
- ['2023–2025','Tech lead & startup founder, 3D auto-labelling','Bosch Engineering',['Led AI research, cloud engineering and business development for a 3D auto-labelling platform; pitched internal investors and secured Series B.','Integrated 4D NeRFs for dynamic scenes; explored dynamic Gaussian splatting.','Negotiated Google for Startups cloud partnership terms.']],
- ['2022–2023','Deep-learning 3D reconstruction & NeRF rendering','Bosch Engineering · Abstatt',['Won the Bosch M/NXT innovation challenge 2023: seed and Series A.','NVIDIA research licence; consulting for tram interior monitoring, surround view and collision warning.']],
+ ['2023–2025','Tech lead & startup founder, 3D auto-labeling','Bosch Engineering',['Led AI research, cloud engineering and business development for a 3D auto-labeling platform; pitched internal investors and secured Series B.','Integrated 4D NeRFs for dynamic scenes; explored dynamic Gaussian splatting.','Negotiated Google for Startups cloud partnership terms.']],
+ ['2022–2023','Deep-learning 3D reconstruction & NeRF rendering','Bosch Engineering · Abstatt',['Won the Bosch M/NXT innovation challenge 2023: seed and Series A.','NVIDIA research license; consulting for tram interior monitoring, surround view and collision warning.']],
  ['2018–2022','3D CV & ML engineer, interior monitoring','Robert Bosch · Hildesheim',['3D cabin viewer, occupant classification, hand detection, nightly CI; stood in for the team lead.']],
  ['2014–2018','Advance technology 3D engineer','Robert Bosch · Hildesheim',['Surround view on mass-market head units and inside 3D navigation; about 20 patent drafts.']],
  ['2012–2014','Embedded graphics, BMW iCAM2 surround view','Robert Bosch · Leonberg',['2.4× faster embedded rendering of 3D car models; research-to-series transfer.']],
@@ -313,7 +313,7 @@ const PAT=[
  ['Adapting a 3D projection surface for projecting adjacent camera images','Bosch · with W. Niem, S. Abraham, H. Loos',[['DE102014206246A1','in examination'],['WO2015149970A1','PCT, 2015']]],
  ['Scalable compression of time-consistent 3D mesh sequences','Leibniz Universität Hannover · with N. Stefanoski, J. Ostermann',[['US8502815B2','granted 2013'],['EP2147557B1','granted 2012, no longer in force'],['AT554601T','AT part of the EP'],['JP2010527523A','pending'],['WO2008129021A3','PCT, 2008']]]];
 document.getElementById('patl').innerHTML=PAT.map(p=>`<li><strong>${p[0]}</strong><br><em>${p[1]}</em><div class="pn">${p[2].map(n=>`<a href="https://patents.google.com/patent/${n[0]}"${/granted/.test(n[1])?' class="gr"':''}>${n[0]} <span>${n[1]}</span></a>`).join('')}</div></li>`).join('');
-const EDU=['Dipl.-Math., Leibniz Universität Hannover, 2004: mathematics with computer science (image processing). Thesis "Wavelet decomposition of scalar functions on surfaces", graded 1.0.','Christian-Kuhlemann-Stiftung prize for the best pre-diploma (2000); faculty prize for the best diploma thesis (2004).','Stanford Engineering Leadership Program, professional certificate (2025–26).','Bosch Certified Data Science Expert, parts I and II (2023–24).','Udacity Self-Driving Car Engineer Nanodegree (2018–2019, graduated): computer vision and deep learning, sensor fusion and localisation, path planning, functional safety, and code run on a real self-driving car.','Winner of the Bosch M/NXT Internal Mobility Innovation Challenge 2023, after rounds in the top 21, 16 and 12 of 210.','Self-study: MIT graduate-level computer vision, inverse graphics and geometric ML (2026); Udacity computer vision, sensor fusion and data engineering (2025).'];
+const EDU=['Dipl.-Math., Leibniz Universität Hannover, 2004: Mathematics & Computer Science (Mathematik mit Studienrichtung Informatik), minor in image processing. Thesis "Wavelet decomposition of scalar functions on surfaces", graded 1.0.','Christian-Kuhlemann-Stiftung prize for the best pre-diploma (2000); faculty prize for the best diploma thesis (2004).','Stanford Engineering Leadership Program, professional certificate (2025–26).','Bosch Certified Data Science Expert, parts I and II (2023–24).','Udacity Self-Driving Car Engineer Nanodegree (2018–2019, graduated): computer vision and deep learning, sensor fusion and localization, path planning, functional safety, and code run on a real self-driving car.','Winner of the Bosch M/NXT Internal Mobility Innovation Challenge 2023, after rounds in the top 21, 16 and 12 of 210.','Self-study: MIT graduate-level computer vision, inverse graphics and geometric ML (2026); Udacity computer vision, sensor fusion and data engineering (2025).'];
 document.getElementById('edul').innerHTML=EDU.map(e=>`<li>${e}</li>`).join('');
 }
 </script>
